@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaxFlow · Czech Stock Tracker</title>
+<style>
+:root{
+  --bg:#080808;--s-bg:#0d0d0d;--card:#111;--card2:#171717;
+  --cb:rgba(255,255,255,.07);--cb2:rgba(255,255,255,.13);
+  --or:#f97316;--or-l:#fb923c;--or-d:rgba(249,115,22,.13);--or-g:rgba(249,115,22,.05);
+  --gr:#22c55e;--gr-d:rgba(34,197,94,.12);
+  --rs:#f43f5e;--rs-d:rgba(244,63,94,.12);
+  --cy:#22d3ee;--cy-d:rgba(34,211,238,.12);
+  --vi:#a855f7;--vi-d:rgba(168,85,247,.12);
+  --ye:#eab308;--ye-d:rgba(234,179,8,.12);
+  --t1:#f5f5f5;--t2:#808080;--t3:#404040;
+  --sw:224px;--r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--t1);font-size:14px;line-height:1.5;display:flex;min-height:100vh}
+.sb{width:var(--sw);min-height:100vh;background:var(--s-bg);border-right:1px solid var(--cb);position:fixed;left:0;top:0;bottom:0;display:flex;flex-direction:column;z-index:100}
+.logo{display:flex;align-items:center;gap:11px;padding:22px 18px 18px;border-bottom:1px solid var(--cb);margin-bottom:10px}
+.logo-mark{width:34px;height:34px;background:linear-gradient(140deg,var(--or),var(--rs));border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-name{font-size:15px;font-weight:700;letter-spacing:-.3px}
+.logo-sub{font-size:10px;color:var(--t3);letter-spacing:.4px;text-transform:uppercase;margin-top:1px}
+.snav{flex:1;padding:4px 10px;display:flex;flex-direction:column;gap:1px}
+.sni{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;cursor:pointer;border:none;background:transparent;color:var(--t2);font-size:13.5px;font-weight:500;width:100%;text-align:left;font-family:inherit;transition:background .12s,color .12s}
+.sni:hover{background:var(--or-d);color:var(--t1)}
+.sni.active{background:var(--or-d);color:var(--or)}
+.sni svg{flex-shrink:0;opacity:.55}
+.sni.active svg{opacity:1}
+.sni-badge{margin-left:auto;background:rgba(255,255,255,.06);color:var(--t3);border-radius:6px;padding:1px 7px;font-size:11px;font-weight:600}
+.sni.active .sni-badge{background:var(--or-d);color:var(--or)}
+.sb-foot{padding:14px 18px;border-top:1px solid var(--cb);font-size:11px;color:var(--t3);display:flex;align-items:center;gap:6px}
+.sync-status{display:flex;align-items:center;gap:6px;font-size:11px;padding:8px 18px;color:var(--t3)}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:var(--t3);flex-shrink:0}
+.sync-dot.ok{background:var(--gr)}
+.sync-dot.err{background:var(--rs)}
+.sync-dot.syncing{background:var(--ye);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.main{margin-left:var(--sw);flex:1;padding:30px 32px;max-width:calc(100% - var(--sw))}
+.ph{margin-bottom:22px}
+.ph-title{font-size:21px;font-weight:700;letter-spacing:-.5px;margin-bottom:3px}
+.ph-sub{color:var(--t2);font-size:13px}
+.card{background:var(--card);border:1px solid var(--cb);border-radius:var(--r);padding:20px 24px;margin-bottom:14px;position:relative}
+.card-hl::after{content:'';position:absolute;top:0;left:20px;right:20px;height:1px;background:linear-gradient(90deg,transparent,rgba(249,115,22,.4),transparent)}
+.ct{font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.sc{background:var(--card);border:1px solid var(--cb);border-radius:10px;padding:16px 18px}
+.sl{font-size:10px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.sv{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:600;border:1px solid;white-space:nowrap}
+.bg{background:var(--gr-d);color:var(--gr);border-color:rgba(34,197,94,.22)}
+.ba{background:var(--ye-d);color:var(--ye);border-color:rgba(234,179,8,.22)}
+.br{background:var(--rs-d);color:var(--rs);border-color:rgba(244,63,94,.22)}
+.bo{background:var(--or-d);color:var(--or);border-color:rgba(249,115,22,.22)}
+.bc{background:var(--cy-d);color:var(--cy);border-color:rgba(34,211,238,.22)}
+.bv{background:var(--vi-d);color:var(--vi);border-color:rgba(168,85,247,.22)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:9px 13px;color:var(--t3);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--cb);white-space:nowrap}
+td{padding:12px 13px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(249,115,22,.03)}
+.mono{font-variant-numeric:tabular-nums}
+.dz{border:1.5px dashed rgba(249,115,22,.25);border-radius:16px;padding:56px 24px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:16px;background:var(--or-g)}
+.dz:hover,.dz.drag{border-color:var(--or);background:var(--or-d)}
+.dz-ring{width:68px;height:68px;border-radius:50%;background:var(--or-d);border:1px solid rgba(249,115,22,.22);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.dz h3{font-size:17px;font-weight:600;margin-bottom:6px;letter-spacing:-.2px}
+.dz p{color:var(--t2);font-size:13px}
+.dz-chips{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.dz-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:20px;font-size:11px;color:var(--t3);background:rgba(255,255,255,.04);border:1px solid var(--cb)}
+.alert{padding:12px 16px;border-radius:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-start;font-size:13px;gap:12px;border:1px solid}
+.a-ok{background:var(--gr-d);color:var(--gr);border-color:rgba(34,197,94,.22)}
+.a-err{background:var(--rs-d);color:var(--rs);border-color:rgba(244,63,94,.22)}
+.a-warn{background:var(--ye-d);color:var(--ye);border-color:rgba(234,179,8,.22)}
+.a-info{background:var(--or-d);color:var(--or);border-color:rgba(249,115,22,.22)}
+.a-x{background:none;border:none;cursor:pointer;color:inherit;font-size:18px;line-height:1;opacity:.55;flex-shrink:0;padding:0}
+.btn{padding:9px 18px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:600;transition:all .15s;font-family:inherit}
+.btn-p{background:var(--or);color:#fff}.btn-p:hover{background:var(--or-l)}
+.btn-s{background:var(--gr-d);color:var(--gr);border:1px solid rgba(34,197,94,.22)}.btn-s:hover{background:rgba(34,197,94,.18)}
+.btn-d{background:var(--rs-d);color:var(--rs);border:1px solid rgba(244,63,94,.22)}.btn-d:hover{background:rgba(244,63,94,.18)}
+.inp{background:rgba(255,255,255,.04);border:1px solid var(--cb2);border-radius:8px;padding:10px 14px;color:var(--t1);font-size:14px;outline:none;font-family:inherit;transition:border-color .15s}
+.inp:focus{border-color:var(--or)}
+.inp::placeholder{color:var(--t3)}
+.pbar-w{background:rgba(255,255,255,.07);border-radius:3px;height:3px;margin-top:7px;overflow:hidden;min-width:70px}
+.pbar{height:100%;border-radius:3px}
+.pbar-ok{background:var(--gr)}
+.pbar-pend{background:linear-gradient(90deg,var(--ye),var(--or))}
+.tax-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.tax-hero{border-radius:12px;padding:20px 22px;border:1px solid}
+.tax-hero.bad{background:linear-gradient(135deg,rgba(244,63,94,.1),rgba(244,63,94,.03));border-color:rgba(244,63,94,.22)}
+.tax-hero.good{background:linear-gradient(135deg,rgba(34,197,94,.1),rgba(34,197,94,.03));border-color:rgba(34,197,94,.22)}
+.tax-hero-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.tax-hero.bad .tax-hero-label{color:rgba(244,63,94,.65)}
+.tax-hero.good .tax-hero-label{color:rgba(34,197,94,.65)}
+.tax-hero-val{font-size:36px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-1px;line-height:1}
+.tax-hero.bad .tax-hero-val{color:var(--rs)}
+.tax-hero.good .tax-hero-val{color:var(--gr)}
+.tax-hero-sub{font-size:12px;margin-top:7px;color:var(--t2)}
+.div{height:1px;background:var(--cb);margin:18px 0}
+.ibox{background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.15);border-radius:10px;padding:14px 18px;font-size:13px;color:rgba(249,115,22,.85);line-height:1.85;margin-top:14px}
+.ibox strong{color:var(--or)}
+.api-warn{background:var(--ye-d);border:1px solid rgba(234,179,8,.22);border-radius:10px;padding:12px 16px;font-size:13px;color:var(--ye);margin-bottom:14px}
+.pos{color:var(--gr)}.neg{color:var(--rs)}.muted{color:var(--t2)}
+a{color:var(--or);text-decoration:none}a:hover{opacity:.8}
+.empty{text-align:center;padding:52px 24px;color:var(--t2)}
+.empty svg{margin:0 auto 14px;display:block;opacity:.15}
+.empty h3{font-size:16px;color:var(--t1);margin-bottom:6px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+code{background:rgba(255,255,255,.06);padding:2px 7px;border-radius:5px;font-size:12px;font-family:'SF Mono','Cascadia Code','Consolas',monospace;color:var(--or)}
+.feat-list{display:grid;gap:10px}
+.feat{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--t2)}
+.feat-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:6px}
+.prog{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{width:30px;height:30px;border:2.5px solid rgba(249,115,22,.15);border-top-color:var(--or);border-radius:50%;animation:spin .7s linear infinite}
+.prog-txt{color:var(--or);font-size:13px;font-weight:500}
+.m-header{display:none}
+@media(max-width:768px){
+  body{flex-direction:column}
+  .sb{width:100%;height:auto;min-height:auto;position:fixed;bottom:0;top:auto;border-right:none;border-top:1px solid var(--cb);flex-direction:row;padding:6px 4px;z-index:100}
+  .logo,.sb-foot,.sync-status{display:none}
+  .snav{flex-direction:row;padding:0;gap:0;justify-content:space-around;flex:1}
+  .sni{flex-direction:column;gap:3px;padding:5px 8px;font-size:10px;min-width:0;text-align:center;border-radius:8px}
+  .sni svg{width:20px;height:20px}
+  .sni-badge{display:none}
+  .main{margin-left:0;padding:12px 14px 72px;max-width:100%}
+  .m-header{display:flex;align-items:center;gap:9px;margin-bottom:16px}
+  .m-mark{width:28px;height:28px;background:linear-gradient(140deg,var(--or),var(--rs));border-radius:8px;display:flex;align-items:center;justify-content:center}
+  .m-name{font-size:15px;font-weight:700;letter-spacing:-.3px}
+  .tax-two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<aside class="sb">
+  <div class="logo">
+    <div class="logo-mark">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    </div>
+    <div>
+      <div class="logo-name">TaxFlow</div>
+      <div class="logo-sub">Czech Stock Tracker</div>
+    </div>
+  </div>
+  <nav class="snav">
+    <button class="sni active" id="btn-import" onclick="go('import',this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      Import
+    </button>
+    <button class="sni" id="btn-portfolio" onclick="go('portfolio',this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      Portfolio
+      <span class="sni-badge" id="b-portfolio">0</span>
+    </button>
+    <button class="sni" id="btn-tax" onclick="go('tax',this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      Daně
+      <span class="sni-badge" id="b-tax">0</span>
+    </button>
+    <button class="sni" id="btn-history" onclick="go('history',this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Historie
+      <span class="sni-badge" id="b-history">0</span>
+    </button>
+    <button class="sni" id="btn-settings" onclick="go('settings',this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Nastavení
+    </button>
+  </nav>
+  <div class="sync-status" id="sync-status">
+    <div class="sync-dot" id="sync-dot"></div>
+    <span id="sync-txt">Načítám…</span>
+  </div>
+  <div class="sb-foot">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    Google Sheets sync
+  </div>
+</aside>
+
+<main class="main">
+  <div class="m-header">
+    <div class="m-mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+    <div class="m-name">TaxFlow</div>
+  </div>
+  <div id="ac"></div>
+  <div id="p-import"></div>
+  <div id="p-portfolio" style="display:none"></div>
+  <div id="p-tax"       style="display:none"></div>
+  <div id="p-history"   style="display:none"></div>
+  <div id="p-settings"  style="display:none"></div>
+</main>
+
+<script>
+// ═══ CONFIG ═══
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbzWcgJC6Nd4o1vl9CjoRDH8FPkRytEzc9mf5S8KLTilN26QpTGgLkiJewBdmandSR1o/exec';
+
+const LS_KEY = 'tf_apikey';
+let S = {trades:[],lots:{},realized:[],stmts:[]};
+let apiKey = '';
+let syncOk = false;
+
+// ═══ CLOUD SYNC ═══
+function setSyncStatus(state, txt) {
+  const dot = document.getElementById('sync-dot');
+  const label = document.getElementById('sync-txt');
+  if (!dot) return;
+  dot.className = 'sync-dot ' + (state==='ok'?'ok':state==='err'?'err':'syncing');
+  label.textContent = txt;
+}
+
+async function cloudLoad() {
+  setSyncStatus('syncing','Načítám…');
+  try {
+    const r = await fetch(GAS_URL + '?t=' + Date.now());
+    const data = await r.json();
+    if (data && data.trades) {
+      S = data;
+      setSyncStatus('ok','Synchronizováno');
+      syncOk = true;
+    } else {
+      setSyncStatus('ok','Prázdná data');
+      syncOk = true;
+    }
+  } catch(e) {
+    setSyncStatus('err','Offline — lokální data');
+    // fallback to localStorage
+    const local = localStorage.getItem('tf_backup');
+    if (local) { try { S = JSON.parse(local); } catch{} }
+  }
+}
+
+async function cloudSave() {
+  setSyncStatus('syncing','Ukládám…');
+  // local backup always
+  localStorage.setItem('tf_backup', JSON.stringify(S));
+  try {
+    await fetch(GAS_URL, {
+      method: 'POST',
+      headers: {'Content-Type':'text/plain'},
+      body: JSON.stringify(S)
+    });
+    setSyncStatus('ok','Synchronizováno');
+  } catch(e) {
+    setSyncStatus('err','Uloženo lokálně (offline)');
+  }
+}
+
+// ═══ FIFO ═══
+function processTrades(nt,cl,cr){
+  const lots=JSON.parse(JSON.stringify(cl)),real=[...cr];
+  for(const tr of [...nt].sort((a,b)=>a.date.localeCompare(b.date))){
+    const{ticker,direction,quantity,valueCZK,date,isin,currency,fxRate,pricePerShare}=tr;
+    const qty=parseFloat(quantity)||0,val=parseFloat(valueCZK)||0;
+    if(direction==='BUY'){
+      if(!lots[ticker])lots[ticker]=[];
+      lots[ticker].push({buyDate:date,quantity:qty,costCZK:val,isin,currency,fxRate,pricePerShare});
+    }else if(direction==='SELL'&&qty>0){
+      let rem=qty;if(!lots[ticker])lots[ticker]=[];
+      const sd=new Date(date);
+      while(rem>1e-8&&lots[ticker].length>0){
+        const lot=lots[ticker][0],uq=Math.min(rem,lot.quantity),frac=uq/lot.quantity;
+        const sc=lot.costCZK*frac,sp=val*(uq/qty),months=(sd-new Date(lot.buyDate))/(1000*60*60*24*30.4375);
+        real.push({ticker,isin:lot.isin||isin,buyDate:lot.buyDate,sellDate:date,quantity:uq,costCZK:sc,proceedsCZK:sp,gainLossCZK:sp-sc,passesTimeTest:months>=36,monthsHeld:Math.round(months*10)/10,year:sd.getFullYear()});
+        lot.quantity-=uq;lot.costCZK-=sc;rem-=uq;if(lot.quantity<1e-8)lots[ticker].shift();
+      }
+    }
+  }
+  for(const t in lots)if(!lots[t].length)delete lots[t];
+  return{lots,real};
+}
+
+const fCZK=n=>new Intl.NumberFormat('cs-CZ',{style:'currency',currency:'CZK',maximumFractionDigits:0}).format(n||0);
+const fDate=d=>d?d.substring(0,10):'–';
+const fQ=n=>(parseFloat(n)||0).toFixed(6);
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function getH(){
+  return Object.entries(S.lots).map(([ticker,tl])=>{
+    const qty=tl.reduce((s,l)=>s+l.quantity,0),cost=tl.reduce((s,l)=>s+l.costCZK,0);
+    const mh=(Date.now()-new Date(tl[0].buyDate))/(1000*60*60*24*30.4375);
+    return{ticker,qty,costCZK:cost,avgCZK:cost/qty,oldestBuy:tl[0].buyDate,mheld:Math.floor(mh),isin:tl[0].isin,remain:Math.max(0,36-Math.floor(mh)),passed:mh>=36,pct:Math.min(100,(mh/36)*100)};
+  }).sort((a,b)=>a.ticker.localeCompare(b.ticker));
+}
+function getTax(){
+  const by={};
+  for(const r of S.realized){
+    if(!by[r.year])by[r.year]={gains:0,losses:0,exempt:0,proceeds:0,items:[]};
+    const y=by[r.year];y.proceeds+=r.proceedsCZK;y.items.push(r);
+    if(r.passesTimeTest)y.exempt+=r.gainLossCZK;else if(r.gainLossCZK>0)y.gains+=r.gainLossCZK;else y.losses+=r.gainLossCZK;
+  }
+  return by;
+}
+
+function alert_(msg,type='info'){
+  const cls={ok:'a-ok',err:'a-err',warn:'a-warn',info:'a-info'}[type]||'a-info';
+  document.getElementById('ac').innerHTML=`<div class="alert ${cls}"><span>${msg}</span><button class="a-x" onclick="this.parentElement.remove()">×</button></div>`;
+}
+function updateBadges(){
+  const h=getH(),tax=getTax();
+  document.getElementById('b-portfolio').textContent=h.length;
+  document.getElementById('b-tax').textContent=Object.keys(tax).length;
+  document.getElementById('b-history').textContent=S.trades.length;
+}
+function go(id,btn){
+  document.querySelectorAll('.sni').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  ['import','portfolio','tax','history','settings'].forEach(t=>document.getElementById('p-'+t).style.display=t===id?'':'none');
+  render(id);
+}
+function render(id){
+  if(id==='import')rImport();if(id==='portfolio')rPortfolio();
+  if(id==='tax')rTax();if(id==='history')rHistory();if(id==='settings')rSettings();
+}
+
+function rImport(){
+  const el=document.getElementById('p-import');
+  el.innerHTML=`
+    <div class="ph"><div class="ph-title">Import výpisů</div><div class="ph-sub">Nahraj PDF výpis aktivit z Trading 212 — obchody se extrahují automaticky pomocí AI</div></div>
+    ${!apiKey?`<div class="api-warn">⚠ Není nastaven API klíč Anthropic. Nastav ho v <strong>Nastavení</strong>.</div>`:''}
+    <div class="dz" id="dz" onclick="document.getElementById('fi').click()"
+      ondragover="event.preventDefault();this.classList.add('drag')"
+      ondragleave="this.classList.remove('drag')"
+      ondrop="dropFile(event)">
+      <input type="file" id="fi" accept=".pdf" style="display:none" onchange="pickFile(event)">
+      <div class="dz-ring">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" style="stroke:var(--or)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/>
+        </svg>
+      </div>
+      <h3>Přetáhni PDF výpis aktivit</h3>
+      <p>nebo klikni pro výběr souboru</p>
+      <div class="dz-chips">
+        <span class="dz-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> AI extrakce</span>
+        <span class="dz-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Cloud sync</span>
+        <span class="dz-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> FIFO automaticky</span>
+      </div>
+    </div>
+    ${S.stmts.length?`
+    <div class="card card-hl">
+      <div class="ct">Importované výpisy — ${S.stmts.length}</div>
+      <div class="tw"><table>
+        <thead><tr><th>Soubor</th><th>Obchodů</th><th>Datum importu</th></tr></thead>
+        <tbody>${S.stmts.map(s=>`<tr>
+          <td style="color:var(--t1)">${esc(s.file)}</td>
+          <td><span class="badge bo">${s.count}</span></td>
+          <td class="muted">${new Date(s.at).toLocaleDateString('cs-CZ')}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+      <div style="margin-top:14px"><button class="btn btn-d" onclick="clearAll()">Smazat veškerá data</button></div>
+    </div>`:`
+    <div class="card" style="border-style:dashed;border-color:var(--cb2)">
+      <div class="ct">Jak to funguje</div>
+      <div class="feat-list">
+        <div class="feat"><div class="feat-dot" style="background:var(--or)"></div><span>Po každém obchodu ti Trading 212 pošle email s PDF výpisem aktivit</span></div>
+        <div class="feat"><div class="feat-dot" style="background:var(--gr)"></div><span>Přetáhni PDF sem — AI rozpozná obchody, FIFO základ se vypočítá automaticky</span></div>
+        <div class="feat"><div class="feat-dot" style="background:var(--cy)"></div><span>Data se <strong style="color:var(--t1)">automaticky synchronizují</strong> přes Google Sheets — Mac i iPhone vidí vždy stejná data</span></div>
+        <div class="feat"><div class="feat-dot" style="background:var(--vi)"></div><span>Záložka <strong style="color:var(--t1)">Daně</strong> zobrazí přehled pro daňové přiznání</span></div>
+      </div>
+    </div>`}
+  `;
+}
+
+function dropFile(e){e.preventDefault();document.getElementById('dz')?.classList.remove('drag');const f=e.dataTransfer.files[0];if(f&&f.type==='application/pdf')processFile(f);else alert_('Nahraj PDF soubor.','warn');}
+function pickFile(e){const f=e.target.files[0];if(f)processFile(f);e.target.value='';}
+
+async function processFile(file){
+  if(!apiKey){alert_('Nastav API klíč v záložce Nastavení.','warn');return;}
+  const dz=document.getElementById('dz');
+  if(dz){dz.innerHTML=`<div class="prog"><div class="spinner"></div><div class="prog-txt" id="ptxt">Načítám PDF…</div></div>`;dz.style.cursor='default';dz.onclick=null;}
+  const setP=m=>{const e=document.getElementById('ptxt');if(e)e.textContent=m;};
+  try{
+    const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(file)});
+    setP('Extrahuji obchody pomocí AI…');
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-haiku-4-5-20251001',max_tokens:2000,messages:[{role:'user',content:[
+        {type:'document',source:{type:'base64',media_type:'application/pdf',data:b64}},
+        {type:'text',text:`Extrahuj všechny uskutečněné obchody z výpisu Trading 212 (sekce "Účet Invest - uskutečněné obchody").
+Vrať POUZE JSON array, žádný text navíc, žádné backticks.
+Každý objekt: {"date":"YYYY-MM-DD HH:MM:SS","ticker":"symbol","isin":"ISIN","currency":"USD/EUR/GBX","direction":"BUY nebo SELL","quantity":číslo,"pricePerShare":číslo,"valueForeign":číslo,"fxRate":číslo,"valueCZK":číslo}
+valueCZK = poslední sloupec HODNOTA v CZK. Pokud nejsou obchody, vrať [].`}
+      ]}]})});
+    if(!resp.ok){const e=await resp.json().catch(()=>({}));throw new Error(e.error?.message||`API chyba ${resp.status}`);}
+    setP('Zpracovávám FIFO základ…');
+    const data=await resp.json();
+    const text=data.content.map(c=>c.text||'').join('');
+    let nt;
+    try{nt=JSON.parse(text.trim());}catch{const m=text.match(/\[[\s\S]*\]/);if(m)nt=JSON.parse(m[0]);else throw new Error('AI odpověď nelze parsovat.');}
+    if(!Array.isArray(nt)||!nt.length){alert_('Nebyly nalezeny žádné uskutečněné obchody.','info');rImport();return;}
+    const exK=new Set(S.trades.map(t=>`${t.date}|${t.ticker}|${t.direction}|${t.quantity}`));
+    const fresh=nt.filter(t=>!exK.has(`${t.date}|${t.ticker}|${t.direction}|${t.quantity}`));
+    if(!fresh.length){alert_('Tento výpis byl již importován.','warn');rImport();return;}
+    setP('Ukládám do cloudu…');
+    const updT=[...S.trades,...fresh].sort((a,b)=>a.date.localeCompare(b.date));
+    const{lots,real}=processTrades(fresh,S.lots,S.realized);
+    const updS=[...S.stmts,{file:file.name,at:new Date().toISOString(),count:fresh.length}];
+    S.trades=updT;S.lots=lots;S.realized=real;S.stmts=updS;
+    await cloudSave();
+    updateBadges();
+    const buys=fresh.filter(t=>t.direction==='BUY').length,sells=fresh.filter(t=>t.direction==='SELL').length;
+    alert_(`✓ Importováno ${fresh.length} obchodů: ${buys} nákupů, ${sells} prodejů. Data synchronizována.`,'ok');
+  }catch(e){alert_(`Chyba: ${e.message}`,'err');}
+  rImport();
+}
+
+async function clearAll(){
+  if(!confirm('Opravdu smazat veškerá data?'))return;
+  S={trades:[],lots:{},realized:[],stmts:[]};
+  await cloudSave();
+  localStorage.removeItem('tf_backup');
+  updateBadges();alert_('Data smazána a synchronizována.','info');rImport();
+}
+
+function rPortfolio(){
+  const h=getH(),el=document.getElementById('p-portfolio');
+  if(!h.length){el.innerHTML=`<div class="ph"><div class="ph-title">Portfolio</div></div><div class="empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><h3>Žádné otevřené pozice</h3><p>Importuj výpisy v záložce Import.</p></div>`;return;}
+  const tCost=h.reduce((s,x)=>s+x.costCZK,0),passed=h.filter(x=>x.passed).length;
+  el.innerHTML=`
+    <div class="ph"><div class="ph-title">Portfolio</div><div class="ph-sub">Otevřené pozice a stav časového testu (36 měsíců)</div></div>
+    <div class="sg">
+      <div class="sc"><div class="sl">Pozic celkem</div><div class="sv">${h.length}</div></div>
+      <div class="sc"><div class="sl">Celkové náklady</div><div class="sv mono">${fCZK(tCost)}</div></div>
+      <div class="sc"><div class="sl">Prošlo čas. test</div><div class="sv pos">${passed}<span style="color:var(--t3);font-size:14px"> / ${h.length}</span></div></div>
+      <div class="sc"><div class="sl">Zbývá na test</div><div class="sv" style="color:var(--ye)">${h.filter(x=>!x.passed).length}</div></div>
+    </div>
+    <div class="card card-hl">
+      <div class="tw"><table>
+        <thead><tr><th>Ticker</th><th>ISIN</th><th>Množství</th><th>Náklady</th><th>Prům./ks</th><th>Nejstarší nákup</th><th>Drženo</th><th>Časový test</th></tr></thead>
+        <tbody>${h.map(x=>`<tr>
+          <td><strong>${esc(x.ticker)}</strong></td>
+          <td style="font-size:11px;color:var(--t3)">${esc(x.isin||'–')}</td>
+          <td class="mono">${fQ(x.qty)}</td>
+          <td class="mono">${fCZK(x.costCZK)}</td>
+          <td class="mono">${fCZK(x.avgCZK)}</td>
+          <td class="muted">${fDate(x.oldestBuy)}</td>
+          <td class="muted">${x.mheld} měs.</td>
+          <td style="min-width:130px">${x.passed?'<span class="badge bg">✓ Osvobozeno</span>':`<div><span class="badge ba" style="margin-bottom:6px;display:inline-block">⏳ Za ${x.remain} měs.</span><div class="pbar-w"><div class="pbar pbar-pend" style="width:${x.pct.toFixed(0)}%"></div></div></div>`}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+    </div>
+    <div class="ibox"><strong>Časový test</strong> (§ 4 odst. 1 písm. w ZDP) — příjmy z prodeje cenných papírů držených déle než <strong>36 měsíců</strong> jsou osvobozeny od daně z příjmu. Každý lot evidován zvlášť metodou FIFO.</div>
+  `;
+}
+
+function rTax(){
+  const by=getTax(),el=document.getElementById('p-tax');
+  if(!Object.keys(by).length){el.innerHTML=`<div class="ph"><div class="ph-title">Daňový přehled</div></div><div class="empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg><h3>Žádné realizované obchody</h3><p>Přehled se zobrazí po prvním prodeji.</p></div><div class="card" style="margin-top:4px"><div class="ct">Pravidla — rok 2025+</div><div class="feat-list"><div class="feat"><div class="feat-dot" style="background:var(--cy)"></div><span><strong style="color:var(--t1)">Časový test</strong> — akcie/ETF držené &gt; 36 měs. → osvobozeno (§ 4 ZDP)</span></div><div class="feat"><div class="feat-dot" style="background:var(--gr)"></div><span><strong style="color:var(--t1)">Hodnotový test</strong> — příjmy z prodejů &lt; 100 000 Kč/rok → osvobozeno</span></div><div class="feat"><div class="feat-dot" style="background:var(--rs)"></div><span><strong style="color:var(--t1)">Sazba 15 %</strong> ze základu (příjmy − FIFO náklady), ztráty snižují základ</span></div></div></div>`;return;}
+  let html=`<div class="ph"><div class="ph-title">Daňový přehled</div><div class="ph-sub">Roční přehled zisků, ztrát a daňové povinnosti</div></div>`;
+  for(const[year,d]of Object.entries(by).sort(([a],[b])=>b-a)){
+    const net=d.gains+d.losses,htest=d.proceeds<100000,tax=htest?0:Math.max(0,net*0.15);
+    html+=`
+    <div style="font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Rok ${year}</div>
+    <div class="sg" style="margin-bottom:14px">
+      <div class="sc"><div class="sl">Výnosy z prodejů</div><div class="sv mono">${fCZK(d.proceeds)}</div></div>
+      <div class="sc"><div class="sl">Zdanitelné zisky</div><div class="sv mono pos">${fCZK(d.gains)}</div></div>
+      <div class="sc"><div class="sl">Ztráty</div><div class="sv mono neg">${fCZK(d.losses)}</div></div>
+      <div class="sc"><div class="sl">Osvobozeno čas. testem</div><div class="sv mono" style="color:var(--vi)">${fCZK(d.exempt)}</div></div>
+    </div>
+    <div class="tax-two">
+      <div class="tax-hero ${tax>0?'bad':'good'}">
+        <div class="tax-hero-label">Daňová povinnost</div>
+        <div class="tax-hero-val">${fCZK(tax)}</div>
+        <div class="tax-hero-sub">${!htest?`${fCZK(net)} × 15 %`:''}</div>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="sl" style="margin-bottom:9px">Hodnotový test</div>
+        ${htest?`<span class="badge bg" style="font-size:12px">✓ Osvobozeno</span><div class="muted" style="font-size:12px;margin-top:8px">Příjmy ${fCZK(d.proceeds)} &lt; 100 000 Kč</div>`:`<span class="badge br" style="font-size:12px">✗ Nesplněn</span><div class="muted" style="font-size:12px;margin-top:8px">Příjmy ${fCZK(d.proceeds)} ≥ 100 000 Kč</div>`}
+      </div>
+    </div>
+    ${d.items.length?`<div class="card card-hl" style="margin-bottom:20px"><div class="ct">Realizované obchody — ${year}</div><div class="tw"><table><thead><tr><th>Ticker</th><th>Nákup</th><th>Prodej</th><th>Množství</th><th>Náklady</th><th>Výnosy</th><th>Zisk / Ztráta</th><th>Drženo</th><th>Test</th></tr></thead><tbody>${d.items.map(r=>`<tr><td><strong>${esc(r.ticker)}</strong></td><td class="muted">${fDate(r.buyDate)}</td><td class="muted">${fDate(r.sellDate)}</td><td class="mono">${r.quantity.toFixed(4)}</td><td class="mono">${fCZK(r.costCZK)}</td><td class="mono">${fCZK(r.proceedsCZK)}</td><td class="mono ${r.gainLossCZK>=0?'pos':'neg'}">${fCZK(r.gainLossCZK)}</td><td class="muted">${r.monthsHeld} m.</td><td>${r.passesTimeTest?'<span class="badge bg">✓</span>':'<span class="badge ba">✗</span>'}</td></tr>`).join('')}</tbody></table></div></div>`:''}
+    `;
+  }
+  html+=`<div class="ibox">⚠ <strong>Orientační pomůcka</strong> — vždy konzultuj s daňovým poradcem.</div>`;
+  el.innerHTML=html;
+}
+
+function rHistory(){
+  const el=document.getElementById('p-history'),trades=[...S.trades].reverse();
+  if(!trades.length){el.innerHTML=`<div class="ph"><div class="ph-title">Historie obchodů</div></div><div class="empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><h3>Žádná historie</h3><p>Importuj výpisy z Trading 212.</p></div>`;return;}
+  el.innerHTML=`<div class="ph"><div class="ph-title">Historie obchodů</div><div class="ph-sub">${trades.length} obchodů celkem</div></div><div class="card card-hl"><div class="tw"><table><thead><tr><th>Datum</th><th>Ticker</th><th>ISIN</th><th>Směr</th><th>Množství</th><th>Cena / měna</th><th>Hodnota (CZK)</th></tr></thead><tbody>${trades.map(t=>`<tr><td class="muted mono" style="white-space:nowrap;font-size:12px">${(t.date||'').substring(0,16)||'–'}</td><td><strong>${esc(t.ticker)}</strong></td><td style="font-size:11px;color:var(--t3)">${esc(t.isin||'–')}</td><td>${t.direction==='BUY'?'<span class="badge bc">↑ Nákup</span>':'<span class="badge bo">↓ Prodej</span>'}</td><td class="mono">${fQ(parseFloat(t.quantity)||0)}</td><td class="muted mono">${t.pricePerShare} ${t.currency}</td><td class="mono"><strong>${fCZK(t.valueCZK)}</strong></td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+function rSettings(){
+  const el=document.getElementById('p-settings');
+  el.innerHTML=`
+    <div class="ph"><div class="ph-title">Nastavení</div><div class="ph-sub">API klíč a cloud sync</div></div>
+    <div class="card card-hl">
+      <div class="ct"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>API klíč Anthropic</div>
+      <p class="muted" style="font-size:13px;margin-bottom:14px;line-height:1.7">Klíč se používá pouze pro extrakci obchodů z PDF. Uložen lokálně v prohlížeči. Cena za jeden import ~<strong style="color:var(--t1)">$0.001</strong>.</p>
+      <div class="row">
+        <input type="password" class="inp" id="akin" placeholder="sk-ant-api03-…" value="${esc(apiKey)}" style="flex:1;max-width:440px">
+        <button class="btn btn-p" onclick="saveKey()">Uložit</button>
+      </div>
+      <p style="margin-top:10px;font-size:12px;color:var(--t3)">API klíč získáš na <a href="https://console.anthropic.com/api-keys" target="_blank">console.anthropic.com/api-keys</a></p>
+    </div>
+    <div class="card card-hl">
+      <div class="ct"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>Google Sheets sync</div>
+      <p class="muted" style="font-size:13px;margin-bottom:14px;line-height:1.7">Data se automaticky synchronizují přes Google Apps Script. Mac i iPhone vidí vždy stejná data.</p>
+      <div class="row" style="margin-bottom:10px">
+        <div class="sync-dot ${syncOk?'ok':'err'}" style="width:8px;height:8px"></div>
+        <span style="font-size:13px;color:var(--t2)" id="sync-txt-settings">${syncOk?'Připojeno':'Nepřipojeno'}</span>
+        <button class="btn btn-s" onclick="manualSync()">Synchronizovat</button>
+      </div>
+    </div>
+    <div class="card" style="border-color:rgba(244,63,94,.15)">
+      <div class="ct" style="color:rgba(244,63,94,.7)">Nebezpečná zóna</div>
+      <p class="muted" style="font-size:13px;margin-bottom:14px">Nevratně smaže všechna data z cloudu i lokálně.</p>
+      <button class="btn btn-d" onclick="clearAll()">Smazat veškerá data</button>
+    </div>
+  `;
+}
+
+function saveKey(){
+  const v=(document.getElementById('akin')?.value||'').trim();
+  if(!v){alert_('Zadej API klíč.','warn');return;}
+  apiKey=v;localStorage.setItem(LS_KEY,v);
+  alert_('✓ API klíč uložen.','ok');
+}
+
+async function manualSync(){
+  alert_('Synchronizuji…','info');
+  await cloudLoad();
+  updateBadges();
+  render(document.querySelector('.sni.active')?.id?.replace('btn-','')||'import');
+  alert_('✓ Data načtena z cloudu.','ok');
+}
+
+(async function init(){
+  apiKey = localStorage.getItem(LS_KEY) || '';
+  await cloudLoad();
+  updateBadges();
+  rImport();
+})();
+</script>
+</body>
+</html>
