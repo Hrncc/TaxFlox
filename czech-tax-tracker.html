@@ -127,17 +127,22 @@ code{background:rgba(255,255,255,.06);padding:2px 7px;border-radius:5px;font-siz
 .dv-del:hover{background:rgba(244,63,94,.18)}
 @media(max-width:768px){
   body{flex-direction:column}
-  .sb{width:100%;height:auto;min-height:auto;position:fixed;bottom:0;top:auto;border-right:none;border-top:1px solid var(--cb);flex-direction:row;padding:6px 4px;z-index:100}
+  .sb{width:100%;height:auto;min-height:auto;position:fixed;bottom:0;top:auto;border-right:none;border-top:1px solid var(--cb);flex-direction:row;padding:0;z-index:100;background:rgba(8,8,8,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
   .logo,.sb-foot,.sync-status{display:none}
-  .snav{flex-direction:row;padding:0;gap:0;justify-content:space-around;flex:1}
-  .sni{flex-direction:column;gap:3px;padding:5px 8px;font-size:10px;min-width:0;text-align:center;border-radius:8px}
-  .sni svg{width:20px;height:20px}
+  .snav{flex-direction:row;padding:4px 0;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;flex:1;justify-content:space-around}
+  .snav::-webkit-scrollbar{display:none}
+  .sni{flex-direction:column;gap:2px;padding:8px 12px 10px;font-size:0;min-width:0;flex:1;text-align:center;border-radius:0;background:none !important;position:relative}
+  .sni svg{width:22px;height:22px;opacity:.45;transition:opacity .15s}
+  .sni.active svg{opacity:1}
+  .sni::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:0;height:3px;border-radius:2px;background:var(--or);transition:width .2s}
+  .sni.active::after{width:18px}
   .sni-badge{display:none}
-  .main{margin-left:0;padding:12px 14px 72px;max-width:100%}
+  .main{margin-left:0;padding:12px 14px 80px;max-width:100%}
   .m-header{display:flex;align-items:center;gap:9px;margin-bottom:16px}
   .m-mark{width:28px;height:28px;background:linear-gradient(140deg,var(--or),var(--rs));border-radius:8px;display:flex;align-items:center;justify-content:center}
   .m-name{font-size:15px;font-weight:700;letter-spacing:-.3px}
   .tax-two{grid-template-columns:1fr}
+  .div-grid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -368,7 +373,10 @@ function rImport(){
           <td class="muted">${new Date(s.at).toLocaleDateString('cs-CZ')}</td>
         </tr>`).join('')}</tbody>
       </table></div>
-      <div style="margin-top:14px"><button class="btn btn-d" onclick="clearAll()">Smazat veškerá data</button></div>
+      <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-d" onclick="clearAll()">Smazat veškerá data</button>
+        ${(S.dividends||[]).length===0?`<span class="muted" style="font-size:12px">💡 Přetáhni PDF výpisy znovu pro extrakci dividend — obchody se nepřidají duplicitně.</span>`:`<span style="font-size:12px;color:var(--vi)">✓ ${(S.dividends||[]).length} dividend importováno</span>`}
+      </div>
     </div>`:`
     <div class="card" style="border-style:dashed;border-color:var(--cb2)">
       <div class="ct">Jak to funguje</div>
@@ -422,15 +430,20 @@ valueCZK = sloupec HODNOTA v CZK. withheldTaxForeign/CZK = srážková daň (pok
     setP('Ukládám do cloudu…');
     const updT=[...S.trades,...fresh].sort((a,b)=>a.date.localeCompare(b.date));
     const{lots,real}=processTrades(fresh,S.lots,S.realized);
-    const updS=[...S.stmts,{file:file.name,at:new Date().toISOString(),count:fresh.length}];
-    S.trades=updT;S.lots=lots;S.realized=real;S.stmts=updS;
+    S.trades=updT;S.lots=lots;S.realized=real;
+    if(fresh.length>0)S.stmts=[...S.stmts,{file:file.name,at:new Date().toISOString(),count:fresh.length}];
     if(!S.dividends)S.dividends=[];
     S.dividends=[...S.dividends,...freshDiv];
     await cloudSave();
     updateBadges();
-    const buys=fresh.filter(t=>t.direction==='BUY').length,sells=fresh.filter(t=>t.direction==='SELL').length;
-    const divMsg=freshDiv.length?`, ${freshDiv.length} dividend${freshDiv.length>4?'':'y'.repeat(freshDiv.length>1?1:0)}`:'';
-    alert_(`✓ Importováno ${fresh.length} obchodů: ${buys} nákupů, ${sells} prodejů${divMsg}. Data synchronizována.`,'ok');
+    if(fresh.length===0&&freshDiv.length>0){
+      const dc=freshDiv.length,ds=dc===1?'záznam':dc<5?'záznamy':'záznamů';
+      alert_(`✓ Dividendy doplněny z výpisu: ${dc} ${ds}. Obchody již byly importovány.`,'ok');
+    }else{
+      const buys=fresh.filter(t=>t.direction==='BUY').length,sells=fresh.filter(t=>t.direction==='SELL').length;
+      const divMsg=freshDiv.length?` + ${freshDiv.length} dividend`:'';
+      alert_(`✓ Importováno ${fresh.length} obchodů: ${buys} nákupů, ${sells} prodejů${divMsg}. Data synchronizována.`,'ok');
+    }
   }catch(e){alert_(`Chyba: ${e.message}`,'err');}
   rImport();
 }
