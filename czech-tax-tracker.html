@@ -100,7 +100,6 @@ tbody tr:hover td{background:rgba(249,115,22,.03)}
 .tax-hero.bad .tax-hero-val{color:var(--rs)}
 .tax-hero.good .tax-hero-val{color:var(--gr)}
 .tax-hero-sub{font-size:12px;margin-top:7px;color:var(--t2)}
-.div{height:1px;background:var(--cb);margin:18px 0}
 .ibox{background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.15);border-radius:10px;padding:14px 18px;font-size:13px;color:rgba(249,115,22,.85);line-height:1.85;margin-top:14px}
 .ibox strong{color:var(--or)}
 .api-warn{background:var(--ye-d);border:1px solid rgba(234,179,8,.22);border-radius:10px;padding:12px 16px;font-size:13px;color:var(--ye);margin-bottom:14px}
@@ -118,31 +117,59 @@ code{background:rgba(255,255,255,.06);padding:2px 7px;border-radius:5px;font-siz
 @keyframes spin{to{transform:rotate(360deg)}}
 .spinner{width:30px;height:30px;border:2.5px solid rgba(249,115,22,.15);border-top-color:var(--or);border-radius:50%;animation:spin .7s linear infinite}
 .prog-txt{color:var(--or);font-size:13px;font-weight:500}
+/* portfolio */
+.pf-layout{display:grid;grid-template-columns:240px 1fr;gap:16px;margin-bottom:16px;align-items:start}
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:0}
+.donut-svg{display:block}
+.donut-total{text-align:center;margin-top:-10px;font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.5px}
+.donut-total strong{display:block;font-size:18px;font-weight:700;color:var(--t1);letter-spacing:-.5px;font-variant-numeric:tabular-nums;margin-bottom:2px}
+.legend{display:flex;flex-direction:column;gap:7px;padding:4px 0}
+.leg-row{display:flex;align-items:center;gap:9px;font-size:12.5px;cursor:default}
+.leg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.leg-ticker{font-weight:700;color:var(--t1);min-width:52px}
+.leg-bar-w{flex:1;height:3px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.leg-bar{height:100%;border-radius:2px;transition:width .4s}
+.leg-val{color:var(--t2);font-size:11.5px;min-width:70px;text-align:right;font-variant-numeric:tabular-nums}
+.leg-pct{color:var(--t3);font-size:11px;min-width:34px;text-align:right}
+.pos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:16px}
+.pos-card{background:var(--card);border:1px solid var(--cb);border-radius:12px;padding:18px 20px;transition:border-color .15s;position:relative;overflow:hidden}
+.pos-card:hover{border-color:var(--cb2)}
+.pos-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.pos-card.passed::before{background:linear-gradient(90deg,transparent,var(--gr),transparent)}
+.pos-card.pending::before{background:linear-gradient(90deg,transparent,var(--ye),transparent)}
+.pos-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.pos-ticker{font-size:18px;font-weight:800;letter-spacing:-.5px}
+.pos-isin{font-size:10px;color:var(--t3);margin-top:1px;font-family:'SF Mono','Cascadia Code',monospace}
+.pos-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-bottom:14px}
+.pos-meta-item .sl{margin-bottom:3px}
+.pos-meta-item .val{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.pos-test{margin-top:4px}
+.pos-test-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.pos-test-label{font-size:11px;color:var(--t3)}
+.pos-test-count{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.pbar-w2{background:rgba(255,255,255,.07);border-radius:4px;height:5px;overflow:hidden}
+.pbar2{height:100%;border-radius:4px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.pbar2-ok{background:linear-gradient(90deg,#16a34a,var(--gr))}
+.pbar2-pend{background:linear-gradient(90deg,var(--ye),var(--or))}
 .m-header{display:none}
-.div-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}
-.div-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:13px}
-.div-row:last-child{border-bottom:none}
-.div-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:12px;font-size:10.5px;font-weight:600;background:var(--vi-d);color:var(--vi);border:1px solid rgba(168,85,247,.22)}
-.dv-del{padding:3px 9px;font-size:11px;background:var(--rs-d);color:var(--rs);border:1px solid rgba(244,63,94,.22);border-radius:6px;cursor:pointer;font-family:inherit;transition:background .12s}
-.dv-del:hover{background:rgba(244,63,94,.18)}
 @media(max-width:768px){
   body{flex-direction:column}
-  .sb{width:100%;height:auto;min-height:auto;position:fixed;bottom:0;top:auto;border-right:none;border-top:1px solid var(--cb);flex-direction:row;padding:0;z-index:100;background:rgba(8,8,8,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .sb{width:100%;height:auto;min-height:auto;position:fixed;bottom:0;top:auto;border-right:none;border-top:1px solid var(--cb);flex-direction:row;padding:0;z-index:100;background:rgba(8,8,8,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
   .logo,.sb-foot,.sync-status{display:none}
-  .snav{flex-direction:row;padding:4px 0;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;flex:1;justify-content:space-around}
-  .snav::-webkit-scrollbar{display:none}
-  .sni{flex-direction:column;gap:2px;padding:8px 12px 10px;font-size:0;min-width:0;flex:1;text-align:center;border-radius:0;background:none !important;position:relative}
-  .sni svg{width:22px;height:22px;opacity:.45;transition:opacity .15s}
-  .sni.active svg{opacity:1}
-  .sni::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:0;height:3px;border-radius:2px;background:var(--or);transition:width .2s}
-  .sni.active::after{width:18px}
+  .snav{flex-direction:row;padding:6px 4px 0;gap:0;flex:1;justify-content:space-around}
+  .sni{flex-direction:column;gap:4px;padding:10px 8px 12px;font-size:10px;font-weight:600;min-width:0;flex:1;text-align:center;border-radius:0;background:none !important;position:relative;color:var(--t3)}
+  .sni svg{width:23px;height:23px;opacity:1;transition:color .15s}
+  .sni.active{color:var(--or)}
+  .sni::after{content:'';position:absolute;top:0;left:25%;right:25%;height:2px;border-radius:0 0 2px 2px;background:var(--or);transform:scaleX(0);transition:transform .2s}
+  .sni.active::after{transform:scaleX(1)}
   .sni-badge{display:none}
-  .main{margin-left:0;padding:12px 14px 80px;max-width:100%}
+  .main{margin-left:0;padding:12px 14px 90px;max-width:100%}
   .m-header{display:flex;align-items:center;gap:9px;margin-bottom:16px}
   .m-mark{width:28px;height:28px;background:linear-gradient(140deg,var(--or),var(--rs));border-radius:8px;display:flex;align-items:center;justify-content:center}
   .m-name{font-size:15px;font-weight:700;letter-spacing:-.3px}
   .tax-two{grid-template-columns:1fr}
-  .div-grid{grid-template-columns:1fr 1fr}
+  .pf-layout{grid-template-columns:1fr}
+  .pos-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -172,11 +199,6 @@ code{background:rgba(255,255,255,.06);padding:2px 7px;border-radius:5px;font-siz
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
       Daně
       <span class="sni-badge" id="b-tax">0</span>
-    </button>
-    <button class="sni" id="btn-dividends" onclick="go('dividends',this)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      Dividendy
-      <span class="sni-badge" id="b-dividends">0</span>
     </button>
     <button class="sni" id="btn-history" onclick="go('history',this)">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -208,64 +230,44 @@ code{background:rgba(255,255,255,.06);padding:2px 7px;border-radius:5px;font-siz
   <div id="p-portfolio" style="display:none"></div>
   <div id="p-tax"       style="display:none"></div>
   <div id="p-history"   style="display:none"></div>
-  <div id="p-dividends" style="display:none"></div>
   <div id="p-settings"  style="display:none"></div>
 </main>
 
 <script>
 // ═══ CONFIG ═══
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbzWcgJC6Nd4o1vl9CjoRDH8FPkRytEzc9mf5S8KLTilN26QpTGgLkiJewBdmandSR1o/exec';
-
 const LS_KEY = 'tf_apikey';
-let S = {trades:[],lots:{},realized:[],stmts:[],dividends:[]};
+let S = {trades:[],lots:{},realized:[],stmts:[]};
 let apiKey = '';
 let syncOk = false;
 
 // ═══ CLOUD SYNC ═══
-function setSyncStatus(state, txt) {
-  const dot = document.getElementById('sync-dot');
-  const label = document.getElementById('sync-txt');
-  if (!dot) return;
-  dot.className = 'sync-dot ' + (state==='ok'?'ok':state==='err'?'err':'syncing');
-  label.textContent = txt;
+function setSyncStatus(state,txt){
+  const dot=document.getElementById('sync-dot'),label=document.getElementById('sync-txt');
+  if(!dot)return;
+  dot.className='sync-dot '+(state==='ok'?'ok':state==='err'?'err':'syncing');
+  label.textContent=txt;
 }
-
-async function cloudLoad() {
+async function cloudLoad(){
   setSyncStatus('syncing','Načítám…');
-  try {
-    const r = await fetch(GAS_URL + '?t=' + Date.now());
-    const data = await r.json();
-    if (data && data.trades) {
-      S = data;
-      if (!S.dividends) S.dividends = [];
-      setSyncStatus('ok','Synchronizováno');
-      syncOk = true;
-    } else {
-      setSyncStatus('ok','Prázdná data');
-      syncOk = true;
-    }
-  } catch(e) {
+  try{
+    const r=await fetch(GAS_URL+'?t='+Date.now());
+    const data=await r.json();
+    if(data&&data.trades){S=data;setSyncStatus('ok','Synchronizováno');syncOk=true;}
+    else{setSyncStatus('ok','Prázdná data');syncOk=true;}
+  }catch(e){
     setSyncStatus('err','Offline — lokální data');
-    // fallback to localStorage
-    const local = localStorage.getItem('tf_backup');
-    if (local) { try { S = JSON.parse(local); } catch{} }
+    const local=localStorage.getItem('tf_backup');
+    if(local){try{S=JSON.parse(local);}catch{}}
   }
 }
-
-async function cloudSave() {
+async function cloudSave(){
   setSyncStatus('syncing','Ukládám…');
-  // local backup always
-  localStorage.setItem('tf_backup', JSON.stringify(S));
-  try {
-    await fetch(GAS_URL, {
-      method: 'POST',
-      headers: {'Content-Type':'text/plain'},
-      body: JSON.stringify(S)
-    });
+  localStorage.setItem('tf_backup',JSON.stringify(S));
+  try{
+    await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(S)});
     setSyncStatus('ok','Synchronizováno');
-  } catch(e) {
-    setSyncStatus('err','Uloženo lokálně (offline)');
-  }
+  }catch(e){setSyncStatus('err','Uloženo lokálně (offline)');}
 }
 
 // ═══ FIFO ═══
@@ -302,7 +304,7 @@ function getH(){
     const qty=tl.reduce((s,l)=>s+l.quantity,0),cost=tl.reduce((s,l)=>s+l.costCZK,0);
     const mh=(Date.now()-new Date(tl[0].buyDate))/(1000*60*60*24*30.4375);
     return{ticker,qty,costCZK:cost,avgCZK:cost/qty,oldestBuy:tl[0].buyDate,mheld:Math.floor(mh),isin:tl[0].isin,remain:Math.max(0,36-Math.floor(mh)),passed:mh>=36,pct:Math.min(100,(mh/36)*100)};
-  }).sort((a,b)=>a.ticker.localeCompare(b.ticker));
+  }).sort((a,b)=>b.costCZK-a.costCZK);
 }
 function getTax(){
   const by={};
@@ -323,18 +325,16 @@ function updateBadges(){
   document.getElementById('b-portfolio').textContent=h.length;
   document.getElementById('b-tax').textContent=Object.keys(tax).length;
   document.getElementById('b-history').textContent=S.trades.length;
-  document.getElementById('b-dividends').textContent=(S.dividends||[]).length;
 }
 function go(id,btn){
   document.querySelectorAll('.sni').forEach(b=>b.classList.remove('active'));
   if(btn)btn.classList.add('active');
-  ['import','portfolio','tax','history','dividends','settings'].forEach(t=>document.getElementById('p-'+t).style.display=t===id?'':'none');
+  ['import','portfolio','tax','history','settings'].forEach(t=>document.getElementById('p-'+t).style.display=t===id?'':'none');
   render(id);
 }
 function render(id){
   if(id==='import')rImport();if(id==='portfolio')rPortfolio();
-  if(id==='tax')rTax();if(id==='history')rHistory();
-  if(id==='dividends')rDividends();if(id==='settings')rSettings();
+  if(id==='tax')rTax();if(id==='history')rHistory();if(id==='settings')rSettings();
 }
 
 function rImport(){
@@ -373,10 +373,7 @@ function rImport(){
           <td class="muted">${new Date(s.at).toLocaleDateString('cs-CZ')}</td>
         </tr>`).join('')}</tbody>
       </table></div>
-      <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        <button class="btn btn-d" onclick="clearAll()">Smazat veškerá data</button>
-        ${(S.dividends||[]).length===0?`<span class="muted" style="font-size:12px">💡 Přetáhni PDF výpisy znovu pro extrakci dividend — obchody se nepřidají duplicitně.</span>`:`<span style="font-size:12px;color:var(--vi)">✓ ${(S.dividends||[]).length} dividend importováno</span>`}
-      </div>
+      <div style="margin-top:14px"><button class="btn btn-d" onclick="clearAll()">Smazat veškerá data</button></div>
     </div>`:`
     <div class="card" style="border-style:dashed;border-color:var(--cb2)">
       <div class="ct">Jak to funguje</div>
@@ -405,84 +402,151 @@ async function processFile(file){
       headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
       body:JSON.stringify({model:'claude-haiku-4-5-20251001',max_tokens:2000,messages:[{role:'user',content:[
         {type:'document',source:{type:'base64',media_type:'application/pdf',data:b64}},
-        {type:'text',text:`Extrahuj z výpisu Trading 212 dvě věci:
-1) Uskutečněné obchody (sekce "Účet Invest - uskutečněné obchody")
-2) Dividendy (sekce "Dividendy" nebo "Dividend")
-
-Vrať POUZE JSON objekt, žádný text navíc, žádné backticky:
-{"trades":[{"date":"YYYY-MM-DD HH:MM:SS","ticker":"symbol","isin":"ISIN","currency":"USD/EUR/GBX","direction":"BUY nebo SELL","quantity":číslo,"pricePerShare":číslo,"valueForeign":číslo,"fxRate":číslo,"valueCZK":číslo}],"dividends":[{"date":"YYYY-MM-DD","ticker":"symbol","isin":"ISIN","currency":"USD/EUR/GBX","amountForeign":číslo,"fxRate":číslo,"amountCZK":číslo,"withheldTaxForeign":číslo,"withheldTaxCZK":číslo}]}
-valueCZK = sloupec HODNOTA v CZK. withheldTaxForeign/CZK = srážková daň (pokud neexistuje, použij 0). Pokud sekce chybí, vrať prázdné pole.`}
+        {type:'text',text:`Extrahuj všechny uskutečněné obchody z výpisu Trading 212 (sekce "Účet Invest - uskutečněné obchody").
+Vrať POUZE JSON array, žádný text navíc, žádné backticks.
+Každý objekt: {"date":"YYYY-MM-DD HH:MM:SS","ticker":"symbol","isin":"ISIN","currency":"USD/EUR/GBX","direction":"BUY nebo SELL","quantity":číslo,"pricePerShare":číslo,"valueForeign":číslo,"fxRate":číslo,"valueCZK":číslo}
+valueCZK = poslední sloupec HODNOTA v CZK. Pokud nejsou obchody, vrať [].`}
       ]}]})});
     if(!resp.ok){const e=await resp.json().catch(()=>({}));throw new Error(e.error?.message||`API chyba ${resp.status}`);}
     setP('Zpracovávám FIFO základ…');
     const data=await resp.json();
     const text=data.content.map(c=>c.text||'').join('');
-    let parsed;
-    try{parsed=JSON.parse(text.trim());}catch{const m=text.match(/\{[\s\S]*\}/);if(m)parsed=JSON.parse(m[0]);else{const a=text.match(/\[[\s\S]*\]/);if(a)parsed={trades:JSON.parse(a[0]),dividends:[]};else throw new Error('AI odpověď nelze parsovat.');}}
-    const nt=Array.isArray(parsed)?parsed:(parsed.trades||[]);
-    const nd=Array.isArray(parsed)?[]:(parsed.dividends||[]);
-    if(!Array.isArray(nt)||(!nt.length&&!nd.length)){alert_('Nebyly nalezeny žádné obchody ani dividendy.','info');rImport();return;}
+    let nt;
+    try{nt=JSON.parse(text.trim());}catch{const m=text.match(/\[[\s\S]*\]/);if(m)nt=JSON.parse(m[0]);else throw new Error('AI odpověď nelze parsovat.');}
+    if(!Array.isArray(nt)||!nt.length){alert_('Nebyly nalezeny žádné uskutečněné obchody.','info');rImport();return;}
     const exK=new Set(S.trades.map(t=>`${t.date}|${t.ticker}|${t.direction}|${t.quantity}`));
     const fresh=nt.filter(t=>!exK.has(`${t.date}|${t.ticker}|${t.direction}|${t.quantity}`));
-    const exDK=new Set((S.dividends||[]).map(d=>`${d.date}|${d.ticker}|${d.amountCZK}`));
-    const freshDiv=nd.filter(d=>!exDK.has(`${d.date}|${d.ticker}|${d.amountCZK}`)).map(d=>({...d,id:`dv_${Date.now()}_${Math.random().toString(36).slice(2)}`}));
-    if(!fresh.length&&!freshDiv.length){alert_('Tento výpis byl již importován.','warn');rImport();return;}
+    if(!fresh.length){alert_('Tento výpis byl již importován.','warn');rImport();return;}
     setP('Ukládám do cloudu…');
     const updT=[...S.trades,...fresh].sort((a,b)=>a.date.localeCompare(b.date));
     const{lots,real}=processTrades(fresh,S.lots,S.realized);
     S.trades=updT;S.lots=lots;S.realized=real;
-    if(fresh.length>0)S.stmts=[...S.stmts,{file:file.name,at:new Date().toISOString(),count:fresh.length}];
-    if(!S.dividends)S.dividends=[];
-    S.dividends=[...S.dividends,...freshDiv];
+    S.stmts=[...S.stmts,{file:file.name,at:new Date().toISOString(),count:fresh.length}];
     await cloudSave();
     updateBadges();
-    if(fresh.length===0&&freshDiv.length>0){
-      const dc=freshDiv.length,ds=dc===1?'záznam':dc<5?'záznamy':'záznamů';
-      alert_(`✓ Dividendy doplněny z výpisu: ${dc} ${ds}. Obchody již byly importovány.`,'ok');
-    }else{
-      const buys=fresh.filter(t=>t.direction==='BUY').length,sells=fresh.filter(t=>t.direction==='SELL').length;
-      const divMsg=freshDiv.length?` + ${freshDiv.length} dividend`:'';
-      alert_(`✓ Importováno ${fresh.length} obchodů: ${buys} nákupů, ${sells} prodejů${divMsg}. Data synchronizována.`,'ok');
-    }
+    const buys=fresh.filter(t=>t.direction==='BUY').length,sells=fresh.filter(t=>t.direction==='SELL').length;
+    alert_(`✓ Importováno ${fresh.length} obchodů: ${buys} nákupů, ${sells} prodejů. Data synchronizována.`,'ok');
   }catch(e){alert_(`Chyba: ${e.message}`,'err');}
   rImport();
 }
 
 async function clearAll(){
   if(!confirm('Opravdu smazat veškerá data?'))return;
-  S={trades:[],lots:{},realized:[],stmts:[],dividends:[]};
+  S={trades:[],lots:{},realized:[],stmts:[]};
   await cloudSave();
   localStorage.removeItem('tf_backup');
   updateBadges();alert_('Data smazána a synchronizována.','info');rImport();
 }
 
+// ═══ PORTFOLIO ═══
+const PALETTE=['#f97316','#22c55e','#22d3ee','#a855f7','#eab308','#f43f5e','#3b82f6','#ec4899','#14b8a6','#f59e0b','#84cc16','#e879f9'];
+
+function buildDonut(slices,W=200,stroke=44){
+  if(!slices.length)return'';
+  const r=(W-stroke)/2,cx=W/2,cy=W/2,f=n=>n.toFixed(2);
+  const total=slices.reduce((s,x)=>s+x.v,0);
+  if(!total)return'';
+  // single slice: full circle
+  if(slices.length===1){
+    return`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${slices[0].c}" stroke-width="${stroke-2}"/>`;
+  }
+  let a=-Math.PI/2,paths='';
+  for(const sl of slices){
+    const frac=sl.v/total,θ=frac*2*Math.PI;
+    const [x1,y1]=[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+    a+=θ-0.004; // tiny gap
+    const [x2,y2]=[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+    a+=0.004;
+    const large=θ>Math.PI?1:0;
+    paths+=`<path d="M${f(x1)} ${f(y1)} A${r} ${r} 0 ${large} 1 ${f(x2)} ${f(y2)}" fill="none" stroke="${sl.c}" stroke-width="${stroke-2}" stroke-linecap="butt"/>`;
+  }
+  return paths;
+}
+
 function rPortfolio(){
   const h=getH(),el=document.getElementById('p-portfolio');
-  if(!h.length){el.innerHTML=`<div class="ph"><div class="ph-title">Portfolio</div></div><div class="empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><h3>Žádné otevřené pozice</h3><p>Importuj výpisy v záložce Import.</p></div>`;return;}
-  const tCost=h.reduce((s,x)=>s+x.costCZK,0),passed=h.filter(x=>x.passed).length;
+  if(!h.length){
+    el.innerHTML=`<div class="ph"><div class="ph-title">Portfolio</div></div><div class="empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><h3>Žádné otevřené pozice</h3><p>Importuj výpisy v záložce Import.</p></div>`;
+    return;
+  }
+  const tCost=h.reduce((s,x)=>s+x.costCZK,0);
+  const passed=h.filter(x=>x.passed).length;
+  const slices=h.map((x,i)=>({v:x.costCZK,c:PALETTE[i%PALETTE.length],ticker:x.ticker}));
+  const W=200,donutSVG=buildDonut(slices,W,46);
+
+  const legendRows=h.map((x,i)=>{
+    const pct=((x.costCZK/tCost)*100).toFixed(1);
+    return`<div class="leg-row">
+      <div class="leg-dot" style="background:${PALETTE[i%PALETTE.length]}"></div>
+      <span class="leg-ticker">${esc(x.ticker)}</span>
+      <div class="leg-bar-w"><div class="leg-bar" style="width:${pct}%;background:${PALETTE[i%PALETTE.length]}"></div></div>
+      <span class="leg-val">${fCZK(x.costCZK)}</span>
+      <span class="leg-pct">${pct} %</span>
+    </div>`;
+  }).join('');
+
+  const posCards=h.map((x,i)=>{
+    const color=PALETTE[i%PALETTE.length];
+    const testBadge=x.passed
+      ?`<span class="badge bg">✓ Osvobozeno</span>`
+      :`<span class="badge ba">⏳ Za ${x.remain} měs.</span>`;
+    return`<div class="pos-card ${x.passed?'passed':'pending'}">
+      <div class="pos-header">
+        <div>
+          <div class="pos-ticker" style="color:${color}">${esc(x.ticker)}</div>
+          <div class="pos-isin">${esc(x.isin||'–')}</div>
+        </div>
+        ${testBadge}
+      </div>
+      <div class="pos-meta">
+        <div class="pos-meta-item">
+          <div class="sl">Náklady</div>
+          <div class="val mono">${fCZK(x.costCZK)}</div>
+        </div>
+        <div class="pos-meta-item">
+          <div class="sl">Prům. cena / ks</div>
+          <div class="val mono">${fCZK(x.avgCZK)}</div>
+        </div>
+        <div class="pos-meta-item">
+          <div class="sl">Množství</div>
+          <div class="val mono">${(+x.qty).toFixed(4)}</div>
+        </div>
+        <div class="pos-meta-item">
+          <div class="sl">Nejstarší nákup</div>
+          <div class="val">${fDate(x.oldestBuy)}</div>
+        </div>
+      </div>
+      <div class="pos-test">
+        <div class="pos-test-row">
+          <span class="pos-test-label">Časový test (36 měs.)</span>
+          <span class="pos-test-count" style="color:${x.passed?'var(--gr)':'var(--ye)'}">${x.mheld} / 36 měs.</span>
+        </div>
+        <div class="pbar-w2">
+          <div class="pbar2 ${x.passed?'pbar2-ok':'pbar2-pend'}" style="width:${x.pct.toFixed(1)}%"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
   el.innerHTML=`
-    <div class="ph"><div class="ph-title">Portfolio</div><div class="ph-sub">Otevřené pozice a stav časového testu (36 měsíců)</div></div>
+    <div class="ph"><div class="ph-title">Portfolio</div><div class="ph-sub">Otevřené pozice — časový test (36 měsíců)</div></div>
     <div class="sg">
       <div class="sc"><div class="sl">Pozic celkem</div><div class="sv">${h.length}</div></div>
       <div class="sc"><div class="sl">Celkové náklady</div><div class="sv mono">${fCZK(tCost)}</div></div>
       <div class="sc"><div class="sl">Prošlo čas. test</div><div class="sv pos">${passed}<span style="color:var(--t3);font-size:14px"> / ${h.length}</span></div></div>
-      <div class="sc"><div class="sl">Zbývá na test</div><div class="sv" style="color:var(--ye)">${h.filter(x=>!x.passed).length}</div></div>
+      <div class="sc"><div class="sl">Zbývá na test</div><div class="sv" style="color:var(--ye)">${h.length-passed}</div></div>
     </div>
-    <div class="card card-hl">
-      <div class="tw"><table>
-        <thead><tr><th>Ticker</th><th>ISIN</th><th>Množství</th><th>Náklady</th><th>Prům./ks</th><th>Nejstarší nákup</th><th>Drženo</th><th>Časový test</th></tr></thead>
-        <tbody>${h.map(x=>`<tr>
-          <td><strong>${esc(x.ticker)}</strong></td>
-          <td style="font-size:11px;color:var(--t3)">${esc(x.isin||'–')}</td>
-          <td class="mono">${fQ(x.qty)}</td>
-          <td class="mono">${fCZK(x.costCZK)}</td>
-          <td class="mono">${fCZK(x.avgCZK)}</td>
-          <td class="muted">${fDate(x.oldestBuy)}</td>
-          <td class="muted">${x.mheld} měs.</td>
-          <td style="min-width:130px">${x.passed?'<span class="badge bg">✓ Osvobozeno</span>':`<div><span class="badge ba" style="margin-bottom:6px;display:inline-block">⏳ Za ${x.remain} měs.</span><div class="pbar-w"><div class="pbar pbar-pend" style="width:${x.pct.toFixed(0)}%"></div></div></div>`}</td>
-        </tr>`).join('')}</tbody>
-      </table></div>
+    <div class="card card-hl" style="padding:20px 24px">
+      <div class="ct">Alokace portfolia</div>
+      <div class="pf-layout">
+        <div class="donut-wrap">
+          <svg class="donut-svg" width="${W}" height="${W}" viewBox="0 0 ${W} ${W}">${donutSVG}</svg>
+          <div class="donut-total"><strong>${fCZK(tCost)}</strong>celkové náklady</div>
+        </div>
+        <div class="legend">${legendRows}</div>
+      </div>
     </div>
+    <div class="pos-grid">${posCards}</div>
     <div class="ibox"><strong>Časový test</strong> (§ 4 odst. 1 písm. w ZDP) — příjmy z prodeje cenných papírů držených déle než <strong>36 měsíců</strong> jsou osvobozeny od daně z příjmu. Každý lot evidován zvlášť metodou FIFO.</div>
   `;
 }
@@ -561,7 +625,6 @@ function saveKey(){
   apiKey=v;localStorage.setItem(LS_KEY,v);
   alert_('✓ API klíč uložen.','ok');
 }
-
 async function manualSync(){
   alert_('Synchronizuji…','info');
   await cloudLoad();
@@ -570,122 +633,8 @@ async function manualSync(){
   alert_('✓ Data načtena z cloudu.','ok');
 }
 
-function rDividends(){
-  const el=document.getElementById('p-dividends');
-  const divs=S.dividends||[];
-  const byYear={};
-  for(const d of divs){
-    const y=(d.date||'').substring(0,4)||'?';
-    if(!byYear[y])byYear[y]=[];
-    byYear[y].push(d);
-  }
-  const totalCZK=divs.reduce((s,d)=>s+(d.amountCZK||0),0);
-  const totalWith=divs.reduce((s,d)=>s+(d.withheldTaxCZK||0),0);
-  const grossTax=totalCZK*0.15;
-  const netTax=Math.max(0,grossTax-totalWith);
-  const summaryCards=divs.length?`
-    <div class="sg">
-      <div class="sc"><div class="sl">Dividendy celkem</div><div class="sv mono pos">${fCZK(totalCZK)}</div></div>
-      <div class="sc"><div class="sl">Zaplacená srážková daň</div><div class="sv mono" style="color:var(--vi)">${fCZK(totalWith)}</div></div>
-      <div class="sc"><div class="sl">CZ daň (15 %)</div><div class="sv mono">${fCZK(grossTax)}</div></div>
-      <div class="sc"><div class="sl">Doplatek v ČR</div><div class="sv mono ${netTax>0?'neg':''}">${netTax>0?fCZK(netTax):'<span style="color:var(--gr)">0 Kč ✓</span>'}</div></div>
-    </div>`:'';
-  let yearsHtml='';
-  for(const[year,items]of Object.entries(byYear).sort(([a],[b])=>b-a)){
-    const yCZK=items.reduce((s,d)=>s+(d.amountCZK||0),0);
-    const yWith=items.reduce((s,d)=>s+(d.withheldTaxCZK||0),0);
-    const yNet=Math.max(0,yCZK*0.15-yWith);
-    const rows=items.sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(d=>`<tr>
-      <td class="muted mono" style="font-size:12px;white-space:nowrap">${fDate(d.date)}</td>
-      <td><strong>${esc(d.ticker||'–')}</strong></td>
-      <td style="font-size:11px;color:var(--t3)">${esc(d.isin||'–')}</td>
-      <td class="mono">${(+(d.amountForeign||0)).toFixed(2)} <span style="color:var(--t3)">${esc(d.currency||'')}</span></td>
-      <td class="mono" style="color:var(--vi)">${(+(d.withheldTaxForeign||0)).toFixed(2)} <span style="color:var(--t3)">${esc(d.currency||'')}</span></td>
-      <td class="mono pos">${fCZK(d.amountCZK)}</td>
-      <td class="mono" style="color:var(--vi)">${fCZK(d.withheldTaxCZK)}</td>
-      <td><button class="dv-del" onclick="deleteDividend(${JSON.stringify(d.id||'')},${JSON.stringify(d.date||'')},${JSON.stringify(d.ticker||'')},${d.amountCZK||0})">✕</button></td>
-    </tr>`).join('');
-    yearsHtml+=`
-    <div style="font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Rok ${year}</div>
-    <div class="tax-two" style="margin-bottom:14px">
-      <div class="tax-hero ${yNet>0?'bad':'good'}">
-        <div class="tax-hero-label">Doplatek daně ${year}</div>
-        <div class="tax-hero-val">${yNet>0?fCZK(yNet):'0 Kč'}</div>
-        <div class="tax-hero-sub">${fCZK(yCZK)} × 15 % − ${fCZK(yWith)} srážková</div>
-      </div>
-      <div class="card" style="margin-bottom:0">
-        <div class="sl" style="margin-bottom:10px">Souhrn roku ${year}</div>
-        <div class="div-row"><span class="muted">Dividendy přijaty</span><strong class="mono pos">${fCZK(yCZK)}</strong></div>
-        <div class="div-row"><span class="muted">Srážková daň zapl.</span><strong class="mono" style="color:var(--vi)">${fCZK(yWith)}</strong></div>
-        <div class="div-row"><span class="muted">CZ základ (15 %)</span><strong class="mono">${fCZK(yCZK*0.15)}</strong></div>
-        <div class="div-row" style="border-bottom:none"><span class="muted">Počet výplat</span><strong>${items.length}</strong></div>
-      </div>
-    </div>
-    <div class="card card-hl" style="margin-bottom:22px">
-      <div class="ct">Dividendy — ${year} <span class="div-tag">${items.length} výplat</span></div>
-      <div class="tw"><table>
-        <thead><tr><th>Datum</th><th>Ticker</th><th>ISIN</th><th>Částka v měně</th><th>Srážková daň v měně</th><th>Částka CZK</th><th>Srážková daň CZK</th><th></th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table></div>
-    </div>`;
-  }
-  const emptyState=!divs.length?`<div class="empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><h3>Žádné dividendy</h3><p>Importuj PDF výpis nebo přidej ručně níže.</p></div>`:'';
-  el.innerHTML=`
-    <div class="ph"><div class="ph-title">Dividendy</div><div class="ph-sub">Přehled přijatých dividend a daňová povinnost v ČR</div></div>
-    ${summaryCards}${emptyState}${yearsHtml}
-    <div class="card card-hl">
-      <div class="ct">Ruční zadání dividendy</div>
-      <div class="div-grid">
-        <div><div class="sl">Datum výplaty</div><input type="date" class="inp" id="dv-date" style="width:100%"></div>
-        <div><div class="sl">Ticker</div><input type="text" class="inp" id="dv-ticker" placeholder="AAPL" style="width:100%"></div>
-        <div><div class="sl">ISIN</div><input type="text" class="inp" id="dv-isin" placeholder="US0378331005" style="width:100%"></div>
-        <div><div class="sl">Měna</div><input type="text" class="inp" id="dv-currency" placeholder="USD" style="width:100%" value="USD" maxlength="4"></div>
-        <div><div class="sl">Dividenda v měně</div><input type="number" class="inp" id="dv-foreign" placeholder="12.50" step="0.0001" min="0" style="width:100%"></div>
-        <div><div class="sl">Kurz CZK/měna</div><input type="number" class="inp" id="dv-fx" placeholder="22.80" step="0.0001" min="0" style="width:100%"></div>
-        <div><div class="sl">Srážková daň v měně</div><input type="number" class="inp" id="dv-tax-foreign" placeholder="1.87" step="0.0001" min="0" style="width:100%" value="0"></div>
-      </div>
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        <button class="btn btn-p" onclick="addDividend()">Přidat dividendu</button>
-        <span class="muted" style="font-size:12px">Částka CZK a daň CZK se vypočítají automaticky z kurzu</span>
-      </div>
-    </div>
-    <div class="ibox"><strong>Zdanění dividend v ČR</strong> (§ 8 ZDP) — dividendy ze zahraničních akcií podléhají 15% dani. Srážková daň zaplacená v zahraničí se započítává dle smluv o zamezení dvojího zdanění. U US akcií (smlouva ČR–USA, sazba 15 %) obvykle 0 Kč doplatek. Dividendy z CZ společností jsou zdaněny srážkovou daní u zdroje → nevstupují do přiznání. ⚠ Vždy konzultuj s daňovým poradcem.</div>
-  `;
-}
-
-async function addDividend(){
-  const date=(document.getElementById('dv-date')?.value||'').trim();
-  const ticker=(document.getElementById('dv-ticker')?.value||'').trim().toUpperCase();
-  const isin=(document.getElementById('dv-isin')?.value||'').trim().toUpperCase();
-  const currency=(document.getElementById('dv-currency')?.value||'USD').trim().toUpperCase();
-  const amtF=parseFloat(document.getElementById('dv-foreign')?.value)||0;
-  const fx=parseFloat(document.getElementById('dv-fx')?.value)||0;
-  const taxF=parseFloat(document.getElementById('dv-tax-foreign')?.value)||0;
-  if(!date||!ticker||!amtF||!fx){alert_('Vyplň datum, ticker, částku v měně a kurz CZK.','warn');return;}
-  const amtCZK=Math.round(amtF*fx*100)/100;
-  const taxCZK=Math.round(taxF*fx*100)/100;
-  const id=`dv_${Date.now()}_${Math.random().toString(36).slice(2,7)}`;
-  if(!S.dividends)S.dividends=[];
-  S.dividends.push({id,date,ticker,isin,currency,amountForeign:amtF,fxRate:fx,amountCZK:amtCZK,withheldTaxForeign:taxF,withheldTaxCZK:taxCZK});
-  await cloudSave();
-  updateBadges();
-  alert_(`✓ Dividenda ${ticker} přidána (${fCZK(amtCZK)}, srážková daň ${fCZK(taxCZK)}).`,'ok');
-  rDividends();
-}
-
-async function deleteDividend(id,date,ticker,amtCZK){
-  if(!confirm(`Smazat dividendu ${ticker} ze dne ${date} (${fCZK(parseFloat(amtCZK))})?`))return;
-  if(!S.dividends)S.dividends=[];
-  if(id)S.dividends=S.dividends.filter(d=>d.id!==id);
-  else S.dividends=S.dividends.filter(d=>!(d.date===date&&d.ticker===ticker&&d.amountCZK===parseFloat(amtCZK)));
-  await cloudSave();
-  updateBadges();
-  alert_('Dividenda smazána.','info');
-  rDividends();
-}
-
 (async function init(){
-  apiKey = localStorage.getItem(LS_KEY) || '';
+  apiKey=localStorage.getItem(LS_KEY)||'';
   await cloudLoad();
   updateBadges();
   rImport();
